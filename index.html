@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>React Babel App</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18",
+        "react-dom/client": "https://esm.sh/react-dom@18/client"
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-type="module">
+  import React from 'react';
+  import { createRoot } from 'react-dom/client';
+  import { getData } from './src/json.jsx';
+  function User({ dataf }) {
+    const user = dataf?.[0];
+    if (!user) return null;
+
+    const { avatar, username, tag, location, stats = {} } = user;
+    const { followers, views, likes } = stats;
+
+    return (
+            <div className="profile" key={username}>
+              <div className="description">
+                <img
+                        src={avatar}
+                        alt="User avatar"
+                        className="avatar"
+                />
+                <p className="name">{username}</p>
+                <p className="tag">{"@" + tag}</p>
+                <p className="location">{location}</p>
+              </div>
+
+              <ul className="stats">
+                <li>
+                  <span className="label">Followers</span>
+                  <span className="quantity">{followers}</span>
+                </li>
+                <li>
+                  <span className="label">Views</span>
+                  <span className="quantity">{views}</span>
+                </li>
+                <li>
+                  <span className="label">Likes</span>
+                  <span className="quantity">{likes}</span>
+                </li>
+              </ul>
+            </div>
+    );
+  }
+
+  function List({ friends }) {
+    const items = Array.isArray(friends) ? friends : [];
+
+    return (
+            <div>
+              <h1>Friends List</h1>
+              <ul>
+                {items.map(({ id, name, isOnline }) => (
+                        <li key={id}>
+                          <p>
+                            <strong>{name}</strong> (ID: {id}) - {isOnline ? 'Online' : 'Offline'}
+                          </p>
+                        </li>
+                ))}
+              </ul>
+            </div>
+    );
+  }
+function Tran({ datat }) {
+    const items = Array.isArray(datat) ? datat : [];
+
+    return (
+            <div>
+              <h1>Transactions</h1>
+              <ul>
+                {items.map(({ id, type, amount, currency }) => (
+                        <li key={id}>
+                          <p>
+                            <strong>{type}</strong> — {amount} {currency}
+                          </p>
+                        </li>
+                ))}
+              </ul>
+            </div>
+    );
+  }
+  export function Stat({ data }) {
+    if (!Array.isArray(data)) return null;
+
+    return (
+            <div>
+              <h1>Upload Stats</h1>
+              <ul>
+                {data.map(({ id, label, percentage }) => (
+                        <li key={id}>
+                          <p>
+                            <strong>{label}</strong> — {percentage}%
+                          </p>
+                        </li>
+                ))}
+              </ul>
+            </div>
+    );
+  }
+
+
+
+
+
+  async function init() {
+    const data = await getData();
+    console.log(data[2]);
+    createRoot(document.getElementById('root')).render(
+            <>
+              <Stat data={data[2]} />
+              <Tran datat={data[3]} />
+              <List friends={data[1]} />
+              <User dataf={data} />
+            </>
+    );
+  }
+
+  init();
+</script>
+</body>
+</html>
