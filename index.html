@@ -20,7 +20,19 @@
 <script type="text/babel" data-type="module">
   import React from 'react';
   import { createRoot } from 'react-dom/client';
-  import { getData } from './src/json.jsx';
+  async function getData() {
+    let list = ["user","friends","data","tran"]
+    const data = await Promise.all(
+            list.map(async (item) => {
+              const res = await fetch(`./json/${item}.json`);
+              if (!res.ok) {
+                throw new Error(`Failed to load ${item}.json: ${res.status}`);
+              }
+              return res.json();
+            })
+    );
+    return data;
+  }
   function User({ dataf }) {
     const user = dataf?.[0];
     if (!user) return null;
