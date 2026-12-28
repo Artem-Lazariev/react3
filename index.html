@@ -13,6 +13,76 @@
     }
   </script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    .statistics {
+      max-width: 420px;
+      margin: 24px auto;
+      background-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      border-radius: 4px;
+      overflow: hidden;
+      font-family: sans-serif;
+    }
+
+    .statistics .title {
+      margin: 0;
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #525962;
+      background-color: #ffffff;
+    }
+
+    .statistics .stat-list {
+      display: flex;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .statistics .item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 8px;
+      color: #ffffff;
+    }
+
+    .statistics .item:nth-child(1) {
+      background-color: #4fc3f7;
+    }
+
+    .statistics .item:nth-child(2) {
+      background-color: #a855f7;
+    }
+
+    .statistics .item:nth-child(3) {
+      background-color: #e94e6b;
+    }
+
+    .statistics .item:nth-child(4) {
+      background-color: #1fb6b8;
+    }
+
+    .statistics .label {
+      font-size: 14px;
+      font-weight: 400;
+      opacity: 0.95;
+    }
+
+    .statistics .percentage {
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+  </style>
+
 </head>
 <body>
 <div id="root"></div>
@@ -107,22 +177,21 @@ function Tran({ datat }) {
             </div>
     );
   }
- function Stat({ data }) {
+  function Stat({ data }) {
     if (!Array.isArray(data)) return null;
 
     return (
-            <div>
-              <h1>Upload Stats</h1>
-              <ul>
+            <section className="statistics">
+              <h1 className="title">Upload Stats</h1>
+              <ul className="stat-list">
                 {data.map(({ id, label, percentage }) => (
-                        <li key={id}>
-                          <p>
-                            <strong>{label}</strong> — {percentage}%
-                          </p>
+                        <li className="item" key={id}>
+                          <span className="label">{label}</span>
+                          <span className="percentage">{percentage}%</span>
                         </li>
                 ))}
               </ul>
-            </div>
+            </section>
     );
   }
 
