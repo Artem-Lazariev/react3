@@ -143,16 +143,17 @@
 
   function List({ friends }) {
     const items = Array.isArray(friends) ? friends : [];
-
+    console.log(items);
     return (
             <div>
               <h1>Friends List</h1>
               <ul>
-                {items.map(({ id, name, isOnline }) => (
+                {items.map(({ id, name, isOnline,avatar }) => (
                         <li key={id}>
                           <p>
                             <strong>{name}</strong> (ID: {id}) - {isOnline ? 'Online' : 'Offline'}
                           </p>
+                          <img src={avatar}></img>
                         </li>
                 ))}
               </ul>
